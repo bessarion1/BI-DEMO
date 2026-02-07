@@ -12,8 +12,9 @@ import {
   CheckCircle2, 
   Clock, 
   Thermometer,
-  Send
-} from 'lucide-react';
+  Send,
+  ArrowRight
+} from 'lucide-react'; // 引入 ArrowRight
 import type { ChatMessage } from '@/types';
 
 const initialMessages: ChatMessage[] = [
@@ -96,9 +97,17 @@ export function ComplaintScenario() {
         title="Mission 3: Service Recovery"
         description="The AC in your room is making a loud rattling noise. Contact Aura to resolve this issue immediately."
       >
-        <div className="flex items-center gap-2 text-sm text-[#0f172a]">
+        <div className="flex items-center gap-2 text-sm text-[#0f172a] mb-4">
           <Thermometer className="h-4 w-4 text-[#cca43b]" />
           <span><strong>Issue:</strong> Loud rattling noise from AC unit</span>
+        </div>
+        
+        {/* 新增显眼描述 */}
+        <div className="p-3 bg-[#cca43b]/10 border border-[#cca43b]/20 rounded-md">
+            <p className="font-semibold text-[#0f172a] text-sm flex gap-2">
+                <ArrowRight className="h-5 w-5 text-[#cca43b] shrink-0" />
+                Instruction: Send any message, then submit a satisfaction rating to proceed.
+            </p>
         </div>
       </ScenarioModal>
 

@@ -15,8 +15,9 @@ import {
   User, 
   Mail, 
   Hash,
-  Heart
-} from 'lucide-react';
+  Heart,
+  ArrowRight
+} from 'lucide-react'; // 引入 ArrowRight
 import type { ChatMessage } from '@/types';
 
 const initialMessages: ChatMessage[] = [
@@ -110,7 +111,7 @@ export function CheckinScenario() {
         title="Mission 2: Check-in"
         description="You have arrived at the hotel. Please check in with Aura to get your room number and WiFi password."
       >
-        <div className="space-y-2 text-sm">
+        <div className="space-y-2 text-sm mb-4">
           <div className="flex items-center gap-2">
             <User className="h-4 w-4 text-[#cca43b]" />
             <span><strong>Name:</strong> {guestInfo.name}</span>
@@ -123,6 +124,14 @@ export function CheckinScenario() {
             <Hash className="h-4 w-4 text-[#cca43b]" />
             <span><strong>Confirmation:</strong> {guestInfo.confirmation}</span>
           </div>
+        </div>
+
+        {/* 新增显眼描述 */}
+        <div className="p-3 bg-[#cca43b]/10 border border-[#cca43b]/20 rounded-md">
+            <p className="font-semibold text-[#0f172a] text-sm flex gap-2">
+                <ArrowRight className="h-5 w-5 text-[#cca43b] shrink-0" />
+                Instruction: Use the 'Quick Fill Info' button, then select a tip amount to proceed.
+            </p>
         </div>
       </ScenarioModal>
 

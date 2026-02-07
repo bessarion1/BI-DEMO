@@ -5,7 +5,7 @@ import { ScenarioModal } from '@/components/ScenarioModal';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Check, Star } from 'lucide-react';
+import { Check, Star, ArrowRight } from 'lucide-react'; // 引入 ArrowRight
 import type { ChatMessage } from '@/types';
 
 const initialMessages: ChatMessage[] = [
@@ -82,8 +82,16 @@ export function BookingScenario() {
         title="Mission 1: Room Booking"
         description="You are booking a room for this weekend. Your budget is around $200/night. Review the available options and select your preferred room."
       >
-        <div className="bg-[#cca43b]/10 rounded-lg p-3 text-sm text-[#0f172a]">
+        <div className="bg-[#cca43b]/10 rounded-lg p-3 text-sm text-[#0f172a] mb-2">
           <strong>Budget:</strong> ~$200/night
+        </div>
+        
+        {/* 新增显眼描述 */}
+        <div className="p-3 bg-slate-100 border border-slate-200 rounded-md">
+            <p className="font-semibold text-[#0f172a] text-sm flex gap-2">
+                <ArrowRight className="h-5 w-5 text-[#cca43b] shrink-0" />
+                Instruction: Select your preferred room to proceed to the next scenario.
+            </p>
         </div>
       </ScenarioModal>
 
